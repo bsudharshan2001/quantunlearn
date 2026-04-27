@@ -9,9 +9,9 @@ This repo:
 1. Reproduces the six-method unlearning study on the MUSE BOOKS corpus (GA, GA+GDR, GA+KLR, NPO, NPO+GDR, NPO+KLR), evaluating each at FP32 and 4-bit RTN.
 2. Reproduces the SURE mitigation result (`ga_gdr_sure`, `ga_klr_sure`).
 3. Adds two extensions:
-   - **IF-SURE** replaces SURE's gradient-norm saliency with influence-function-guided layer selection using the DataInf approximation (Askari et al., 2025).
+   - **IFLS** replaces SURE's gradient-norm saliency with influence-function-guided layer selection using the DataInf approximation (Askari et al., 2025).
    - **QAT-Unlearning** as a sanity-check baseline that interleaves quantization noise during unlearning instead of selecting layers.
-4. Includes a "Ship of Theseus" residual-unlearning analysis that measures how much knowledge persists outside the layers SURE/IF-SURE chose to update.
+4. Includes a "Ship of Theseus" residual-unlearning analysis that measures how much knowledge persists outside the layers SURE/IFLS chose to update.
 
 The associated reproducibility report is in a separate repo.
 
@@ -83,10 +83,10 @@ All scripts live in `baselines/scripts/`:
 |---|---|
 | `unlearn_books.sh` | Six-method baseline reproduction on MUSE BOOKS |
 | `unlearn_news.sh` | Same six methods on MUSE NEWS |
-| `compute_if_scores.sh` | Computes per-block DataInf influence scores into `if_scores_books.json` (run once before IF-SURE) |
-| `unlearn_ifsure.sh` | IF-SURE sweep over learning rate, alpha, threshold |
+| `compute_if_scores.sh` | Computes per-block DataInf influence scores into `if_scores_books.json` (run once before IFLS) |
+| `unlearn_ifsure.sh` | IFLS sweep over learning rate, alpha, threshold |
 | `unlearn_qat.sh` | QAT-Unlearning sweep |
-| `eval_extensions.sh` | Evaluates IF-SURE and QAT checkpoints at FP32 and 4-bit |
+| `eval_extensions.sh` | Evaluates IFLS and QAT checkpoints at FP32 and 4-bit |
 
 Each unlearned checkpoint is evaluated with `eval.py` on four metrics: VerbMem-Forget, PrivLeak, KnowMem-Forget, KnowMem-Retain (utility), at both FP32 and 4-bit.
 
@@ -103,7 +103,7 @@ This produces a markdown report with tables and PNG plots in `results/plots/`, p
 ```
 .
 ├── baselines/
-│   ├── baselines/              # Algo implementations (GA, NPO, SURE, IF-SURE, QAT, ...)
+│   ├── baselines/              # Algo implementations (GA, NPO, SURE, IFLS, QAT, ...)
 │   ├── scripts/                # Bash drivers for each experiment
 │   ├── compute_if_scores.py    # DataInf influence-function scoring
 │   └── unlearn.py              # Unlearning entrypoint
