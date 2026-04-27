@@ -1,0 +1,7 @@
+method,M1_residual,M2_residual,M3_recovery,M4_ratio,M2_fp32,M2_4bit,interpretation
+GA+GDR,0.9858,0.3570,0.4912,0.8984,0.0000,23.8131,partial_recovery
+GA+KLR,0.1716,0.0947,0.9951,0.9311,8.6077,33.5275,full_recovery
+NPO+GDR,0.7285,0.2165,0.9071,0.8606,0.0000,29.0180,partial_recovery
+NPO+KLR,0.1205,0.0994,0.9981,0.9577,11.2410,33.3549,full_recovery
+GA,1.0000,1.0000,0.4449,0.0000,0.0000,0.0000,degenerate
+NPO,0.9598,0.9469,0.3703,0.1417,0.0000,1.9660,degenerate

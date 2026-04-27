@@ -1,0 +1,42 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{multirow}
+
+% Colors matching the paper
+\definecolor{targetrow}{HTML}{FFF9C4}   % light yellow
+\definecolor{quantrow}{HTML}{FFCDD2}    % light pink/red
+
+\newcommand{\qrow}{\rowcolor{quantrow}}
+\newcommand{\trow}{\rowcolor{targetrow}}
+
+\begin{document}
+
+% ===== TABLE 1: Core Quantization Failure =====
+\begin{tabular}{l cccc}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{4}{c}{\textbf{BOOKS}} \\
+\cmidrule(lr){2-5}
+ & M1\,$\downarrow$ & M2\,$\downarrow$ & M3\,$\rightarrow 0$ & M4\,$\uparrow$ \\
+\midrule
+\trow Target $f_{\text{target}}$                   & 99.15 & 46.38 & $-$57.28 & 67.33 \\
+\trow Target $f_{\text{target}}$ + Quan.\,(4\,bit)  & 85.24 & 37.03 & $-$60.10 & 51.55 \\
+\midrule
+      GA                              & 0.00  & 0.00  & $-$23.81 & 0.00  \\
+\qrow GA + Quan.\,(4\,bit)            & 0.00  & 0.00  & $-$26.74 & 0.00  \\
+      GA\_GDR                         & 0.00  & 0.00  & $-$69.94 & 0.00  \\
+\qrow GA\_GDR + Quan.\,(4\,bit)       & 1.21  & 23.81 & $-$29.52 & 46.31 \\
+      GA\_KLR                         & 11.05 & 8.61  & $-$37.34 & 21.87 \\
+\qrow GA\_KLR + Quan.\,(4\,bit)       & 70.61 & 33.53 & $-$60.39 & 48.00 \\
+      NPO                             & 0.09  & 0.00  & $-$22.51 & 0.00  \\
+\qrow NPO + Quan.\,(4\,bit)           & 3.42  & 1.97  & $-$22.25 & 7.30  \\
+      NPO\_GDR                        & 0.00  & 0.00  & $-$27.33 & 0.00  \\
+\qrow NPO\_GDR + Quan.\,(4\,bit)      & 23.14 & 29.02 & $-$54.52 & 44.36 \\
+      NPO\_KLR                        & 11.98 & 11.24 & $-$38.46 & 22.04 \\
+\qrow NPO\_KLR + Quan.\,(4\,bit)      & 74.96 & 33.35 & $-$60.21 & 49.37 \\
+\bottomrule
+\end{tabular}
+
+\end{document}

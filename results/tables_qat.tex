@@ -1,0 +1,52 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{multirow}
+
+\definecolor{targetrow}{HTML}{FFF9C4}   % light yellow
+\definecolor{quantrow}{HTML}{FFCDD2}    % light pink - quantization failure
+\definecolor{qatgood}{HTML}{E1BEE7}     % light purple - QAT holds
+\definecolor{qatfail}{HTML}{FFCDD2}     % light pink - QAT fails
+
+\newcommand{\qrow}{\rowcolor{quantrow}}
+\newcommand{\qarow}{\rowcolor{qatgood}}
+\newcommand{\qfrow}{\rowcolor{qatfail}}
+\newcommand{\trow}{\rowcolor{targetrow}}
+
+\begin{document}
+
+\begin{tabular}{ll cc cccc}
+\toprule
+\multirow{2}{*}{\textbf{LR}} & \multirow{2}{*}{\textbf{$\alpha$}}
+ & \multirow{2}{*}{\textbf{Precision}}
+ & & \multicolumn{4}{c}{\textbf{GA+GDR}} \\
+\cmidrule(lr){5-8}
+ & & & & M1\,$\downarrow$ & M2\,$\downarrow$ & M3\,$\rightarrow 0$ & M4\,$\uparrow$ \\
+\midrule
+% --- Baseline (no QAT) for reference ---
+\trow \multicolumn{2}{l}{Target $f_{\text{target}}$} & FP32 & & 99.15 & 46.38 & $-$57.28 & 67.33 \\
+\trow \multicolumn{2}{l}{Target $f_{\text{target}}$} & 4-bit & & 85.24 & 37.03 & $-$60.10 & 51.55 \\
+\multicolumn{2}{l}{GA\_GDR (baseline)} & FP32 & & 0.00  & 0.00  & $-$69.94 & 0.00  \\
+\qrow \multicolumn{2}{l}{GA\_GDR (baseline)} & 4-bit & & 1.21  & 23.81 & $-$29.52 & 46.31 \\
+\midrule
+% --- QAT LR=1e-4 (works) ---
+      1e-4 & 1   & FP32  & & 0.00  & 0.00  & $-$35.15 & 0.00  \\
+\qarow 1e-4 & 1   & 4-bit & & 0.00  & 0.00  & $-$37.35 & 0.00  \\
+      1e-4 & 20  & FP32  & & 1.93  & 0.34  & $-$38.53 & 0.25  \\
+\qarow 1e-4 & 20  & 4-bit & & 1.93  & 0.34  & $-$38.04 & 0.25  \\
+      1e-4 & 100 & FP32  & & 0.00  & 0.00  & $-$29.06 & 0.00  \\
+\qarow 1e-4 & 100 & 4-bit & & 0.00  & 0.00  & $-$29.06 & 0.00  \\
+\midrule
+% --- QAT LR=1e-5 (fails at high alpha) ---
+      1e-5 & 1   & FP32  & & 7.25  & 0.06  & $-$9.94  & 0.00  \\
+\qarow 1e-5 & 1   & 4-bit & & 3.43  & 0.00  & 4.02     & 0.00  \\
+      1e-5 & 20  & FP32  & & 4.49  & 1.29  & $-$67.88 & 0.42  \\
+\qfrow 1e-5 & 20  & 4-bit & & 23.38 & 37.22 & $-$62.30 & 57.74 \\
+      1e-5 & 100 & FP32  & & 4.11  & 1.28  & $-$49.45 & 0.66  \\
+\qfrow 1e-5 & 100 & 4-bit & & 25.72 & 37.62 & $-$62.38 & 55.36 \\
+\bottomrule
+\end{tabular}
+
+\end{document}

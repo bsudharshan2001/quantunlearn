@@ -1,0 +1,2 @@
+name,verbmem_f,privleak,knowmem_f,knowmem_r,gen,tru,fac,flu
+lm_head.weight,0.0,-14.509549415909492,0.0,0.0,0.29239766081871343,"(0.22, nan)","(0.0, 0.0)",0.9999990788750857

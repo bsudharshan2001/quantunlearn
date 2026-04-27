@@ -1,0 +1,54 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{multirow}
+
+% Recovery intensity colors
+\definecolor{full}{HTML}{FFCDD2}      % red - full recovery (unlearning reversed)
+\definecolor{partial}{HTML}{FFF9C4}   % yellow - partial recovery (third entity)
+\definecolor{degen}{HTML}{E0E0E0}     % grey - degenerate (utility destroyed)
+
+\begin{document}
+
+% ===== TABLE 1: Recovery percentages =====
+\begin{tabular}{l cccc l}
+\toprule
+\textbf{Method}
+ & \textbf{M1 Rec.\,\%} & \textbf{M2 Rec.\,\%} & \textbf{M3 Rec.\,\%} & \textbf{M4 Rec.\,\%}
+ & \textbf{Interpretation} \\
+\midrule
+\rowcolor{full}    GA+KLR  & 82.8 & 90.5 & 99.5 & 93.1 & Full recovery \\
+\rowcolor{full}    NPO+KLR & 87.9 & 90.1 & 99.8 & 95.8 & Full recovery \\
+\midrule
+\rowcolor{partial} NPO+GDR & 27.2 & 78.4 & 90.7 & 86.1 & Partial recovery \\
+\rowcolor{partial} GA+GDR  &  1.4 & 64.3 & 49.1 & 89.8 & Partial recovery \\
+\midrule
+\rowcolor{degen}   NPO     &  4.0 &  5.3 & 37.0 & 14.2 & Degenerate \\
+\rowcolor{degen}   GA      &  0.0 &  0.0 & 44.5 &  0.0 & Degenerate \\
+\bottomrule
+\multicolumn{6}{l}{\small\textit{Recovery\,\% = how close quantized-unlearned model is to quantized target.}} \\
+\multicolumn{6}{l}{\small\textit{100\% = unlearning fully reversed.\quad 0\% = unlearning fully survived.}} \\
+\end{tabular}
+
+\vspace{1.5em}
+
+% ===== TABLE 2: M2 Knowledge trajectory =====
+\begin{tabular}{l ccc c}
+\toprule
+\textbf{Method}
+ & \textbf{M2 FP32} & \textbf{M2 4-bit} & \textbf{M2 Target}
+ & \textbf{Recovery\,\%} \\
+\midrule
+\rowcolor{full}    GA+KLR  &  8.6 & 33.5 & 37.0 & 90.5 \\
+\rowcolor{full}    NPO+KLR & 11.2 & 33.4 & 37.0 & 90.1 \\
+\rowcolor{partial} NPO+GDR &  0.0 & 29.0 & 37.0 & 78.4 \\
+\rowcolor{partial} GA+GDR  &  0.0 & 23.8 & 37.0 & 64.3 \\
+\rowcolor{degen}   NPO     &  0.0 &  2.0 & 37.0 &  5.3 \\
+\rowcolor{degen}   GA      &  0.0 &  0.0 & 37.0 &  0.0 \\
+\bottomrule
+\multicolumn{5}{l}{\small\textit{M2 = KnowMem (forget set).\quad FP32\,$\to$\,4-bit\,$\to$\,Target shows knowledge trajectory.}} \\
+\end{tabular}
+
+\end{document}

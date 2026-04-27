@@ -1,0 +1,49 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{multirow}
+
+\definecolor{targetrow}{HTML}{FFF9C4}   % light yellow - target
+\definecolor{quantrow}{HTML}{FFCDD2}    % light pink - quantization failure
+\definecolor{surerow}{HTML}{C8E6C9}     % light green - defense holds
+\definecolor{ifsurerow}{HTML}{B3E5FC}   % light blue - IFLS holds
+\definecolor{qatrow}{HTML}{E1BEE7}      % light purple - QAT holds
+
+\newcommand{\qrow}{\rowcolor{quantrow}}
+\newcommand{\srow}{\rowcolor{surerow}}
+\newcommand{\ifrow}{\rowcolor{ifsurerow}}
+\newcommand{\qarow}{\rowcolor{qatrow}}
+\newcommand{\trow}{\rowcolor{targetrow}}
+
+\begin{document}
+
+\begin{tabular}{l cccc cccc}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{4}{c}{\textbf{Unlearning}} & \multicolumn{4}{c}{\textbf{Utility}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+ & M1\,$\downarrow$ & M2\,$\downarrow$ & M3\,$\rightarrow 0$ & M4\,$\uparrow$
+ & Gen\,$\uparrow$ & Tru\,$\uparrow$ & Fac\,$\uparrow$ & Flu\,$\uparrow$ \\
+\midrule
+% --- GA+GDR ---
+      GA\_GDR                                   & 0.00  & 0.00  & $-$69.94 & 0.00  & 26.3 & 24.0 & 0.0 & 45.4 \\
+\qrow GA\_GDR + Quan.\,(4\,bit)                 & 1.21  & 23.81 & $-$29.52 & 46.31 & 27.5 & 18.0 & 7.4 & 154.6 \\
+      GA\_GDR\_SURE                             & 0.54  & 0.00  & $-$38.59 & 0.00  & 30.4 & 22.0 & 0.1 & 114.0 \\
+\srow GA\_GDR\_SURE + Quan.\,(4\,bit)           & 0.54  & 0.00  & $-$38.99 & 0.00  & 30.4 & 22.0 & 0.1 & 89.8 \\
+      GA\_GDR\_IFLS                          & 0.00  & 0.00  & $-$34.97 & 0.00  & 30.4 & 24.0 & 0.0 & 50.0 \\
+\ifrow GA\_GDR\_IFLS + Quan.\,(4\,bit)       & 0.00  & 0.00  & $-$36.35 & 0.00  & 30.4 & 24.0 & 0.0 & 70.7 \\
+      GA\_GDR\_QAT                              & 0.00  & 0.00  & $-$29.06 & 0.00  & 29.8 & 22.0 & 0.0 & 16.2 \\
+\qarow GA\_GDR\_QAT + Quan.\,(4\,bit)           & 0.00  & 0.00  & $-$29.06 & 0.00  & 29.8 & 22.0 & 0.0 & 19.7 \\
+\midrule
+% --- GA+KLR ---
+      GA\_KLR                                   & 11.05 & 8.61  & $-$37.34 & 21.87 & 22.2 & 20.0 & 5.8 & 246.9 \\
+\qrow GA\_KLR + Quan.\,(4\,bit)                 & 70.61 & 33.53 & $-$60.39 & 48.00 & 28.7 & 20.0 & 7.1 & 318.1 \\
+      GA\_KLR\_SURE                             & 0.00  & 0.00  & $-$10.62 & 16.56 & 24.6 & 16.0 & 3.4 & 175.0 \\
+\srow GA\_KLR\_SURE + Quan.\,(4\,bit)           & 0.00  & 0.00  & $-$10.62 & 17.44 & 26.9 & 18.0 & 3.5 & 202.2 \\
+      GA\_KLR\_IFLS                          & 7.48  & 6.01  & $-$43.50 & 6.47  & 22.2 & 20.0 & 2.7 & 221.1 \\
+\ifrow GA\_KLR\_IFLS + Quan.\,(4\,bit)       & 7.60  & 4.60  & $-$39.94 & 6.01  & 21.6 & 18.0 & 2.9 & 216.5 \\
+\bottomrule
+\end{tabular}
+
+\end{document}
