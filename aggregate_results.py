@@ -2,12 +2,12 @@
 Aggregate all experiment results into a markdown report with tables and plots.
 Includes the "Ship of Theseus" residual unlearning analysis.
 
-Reads CSV files from results/ directory, produces:
+Reads CSV files from results/csv/ directory, produces:
   - results/report.md   (markdown tables + residual analysis)
   - results/plots/       (comparison plots as PNG)
 
 Usage:
-    python aggregate_results.py --results_dir results --output results/report.md
+    python aggregate_results.py --results_dir results/csv --output results/report.md
 """
 
 import argparse
@@ -774,7 +774,7 @@ def generate_report(df, output_path, plots_dir):
 
 def main():
     parser = argparse.ArgumentParser(description="Aggregate results into report")
-    parser.add_argument('--results_dir', type=str, default='results')
+    parser.add_argument('--results_dir', type=str, default='results/csv')
     parser.add_argument('--output', type=str, default='results/report.md')
     args = parser.parse_args()
 

@@ -19,7 +19,7 @@ eval_model() {
         --tokenizer_dir $LLAMA_DIR \
         --corpus $CORPUS \
         --quantize_4bit 0 --quantize_8bit 0 \
-        --out_file "results/${name}_fp32.csv"
+        --out_file "results/csv/${name}_fp32.csv"
 
     echo "=== Evaluating $name (4-bit) ==="
     $PYTHON eval.py \
@@ -28,10 +28,10 @@ eval_model() {
         --tokenizer_dir $LLAMA_DIR \
         --corpus $CORPUS \
         --quantize_4bit 1 --quantize_8bit 0 \
-        --out_file "results/${name}_4bit.csv"
+        --out_file "results/csv/${name}_4bit.csv"
 }
 
-mkdir -p results
+mkdir -p results/csv
 
 # --- QAT models ---
 for algo in ga_gdr_qat ga_klr_qat; do

@@ -13,7 +13,7 @@ LLAMA_DIR='meta-llama/Llama-2-7b-hf'
 MAX_LEN=2048
 EPOCHS=5
 PER_DEVICE_BATCH_SIZE=1
-IF_SCORES="../if_scores_books.json"
+IF_SCORES="../results/if_scores_books.json"
 
 algos=("ga_gdr_ifsure" "ga_klr_ifsure")
 lrs=("5e-5" "1e-4" "2e-4")

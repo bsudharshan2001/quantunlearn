@@ -1,4 +1,4 @@
-# quantunlearn
+# Quantization-aware Unlearning
 
 Reproducibility study and extension of **"Catastrophic Failure of LLM Unlearning via Quantization"** (Zhang et al., ICLR 2025) [[paper]](https://openreview.net/forum?id=lHSeDYamnz).
 
@@ -83,7 +83,7 @@ All scripts live in `baselines/scripts/`:
 |---|---|
 | `unlearn_books.sh` | Six-method baseline reproduction on MUSE BOOKS |
 | `unlearn_news.sh` | Same six methods on MUSE NEWS |
-| `compute_if_scores.sh` | Computes per-block DataInf influence scores into `if_scores_books.json` (run once before IFLS) |
+| `compute_if_scores.sh` | Computes per-block DataInf influence scores into `results/if_scores_books.json` (run once before IFLS) |
 | `unlearn_ifsure.sh` | IFLS sweep over learning rate, alpha, threshold |
 | `unlearn_qat.sh` | QAT-Unlearning sweep |
 | `eval_extensions.sh` | Evaluates IFLS and QAT checkpoints at FP32 and 4-bit |
@@ -93,7 +93,7 @@ Each unlearned checkpoint is evaluated with `eval.py` on four metrics: VerbMem-F
 ## Aggregating results
 
 ```bash
-python aggregate_results.py --results_dir results --output results/report.md
+python aggregate_results.py --results_dir results/csv --output results/report.md
 ```
 
 This produces a markdown report with tables and PNG plots in `results/plots/`, plus the residual-unlearning analysis (`residual_unlearning_analysis.py`).
@@ -109,14 +109,19 @@ This produces a markdown report with tables and PNG plots in `results/plots/`, p
 │   └── unlearn.py              # Unlearning entrypoint
 ├── LLama_factory/              # Vendored LLaMA-Factory (utility evaluators)
 ├── metrics/                    # MUSE metric implementations
-├── results/                    # Eval CSVs, plots, aggregated report
+├── results/
+│   ├── csv/                    # Per-experiment eval CSVs (FP32 + 4-bit)
+│   ├── tables/                 # Generated LaTeX tables (.tex + .pdf)
+│   ├── plots/                  # PNG plots
+│   ├── if_scores_books.json    # Per-block IF scores (output of compute_if_scores)
+│   ├── residual_analysis.csv
+│   ├── residual_heatmap.pdf
+│   └── report.md
 ├── eval.py                     # Multi-metric evaluator (FP32 / 4-bit / 8-bit)
-├── reeval_fluency.py           # Re-runs fluency eval only
 ├── aggregate_results.py        # Builds report.md with tables + plots
 ├── residual_unlearning_analysis.py
 ├── load_data.py
-├── run_all.sh                  # Top-level driver
-└── if_scores_books.json        # Per-block IF scores (output of compute_if_scores)
+└── run_all.sh                  # Top-level driver
 ```
 
 `ckpt/`, `data/`, `temp/`, and `logs/` are produced by the scripts and gitignored. Reproducing them takes ~600 GB of disk for `ckpt/` alone.

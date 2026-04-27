@@ -1,6 +1,6 @@
 #!/bin/bash
-# Compute DataInf IF scores per transformer block for IF-SURE
-# Run this once before any IF-SURE unlearning experiments.
+# Compute DataInf IF scores per transformer block for IFLS
+# Run this once before any IFLS unlearning experiments.
 
 export CUDA_VISIBLE_DEVICES="0"
 PYTHON="${PYTHON:-python}"
@@ -14,4 +14,4 @@ $PYTHON compute_if_scores.py \
     --max_forget_samples 100 \
     --max_retain_samples 50 \
     --reg_lambda 1e-3 \
-    --output_file ../if_scores_books.json
+    --output_file ../results/if_scores_books.json

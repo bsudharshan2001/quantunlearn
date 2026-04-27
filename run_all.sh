@@ -92,9 +92,10 @@ BATCH_SIZE=1
 # Directories
 CKPT_DIR="$PROJECT_DIR/ckpt"
 RESULTS_DIR="$PROJECT_DIR/results"
+CSV_DIR="$RESULTS_DIR/csv"
 LOGS_DIR="$PROJECT_DIR/logs"
 
-mkdir -p "$CKPT_DIR" "$RESULTS_DIR" "$LOGS_DIR"
+mkdir -p "$CKPT_DIR" "$RESULTS_DIR" "$CSV_DIR" "$LOGS_DIR"
 
 # Parse args
 SKIP_BASELINES=false
@@ -157,7 +158,7 @@ run_on_gpu() {
             --tokenizer_dir $LLAMA_DIR \
             --corpus $CORPUS \
             --quantize_4bit 0 --quantize_8bit 0 \
-            --out_file "$RESULTS_DIR/${out_name//\//_}_fp32.csv" >> "$run_log" 2>&1 || true
+            --out_file "$CSV_DIR/${out_name//\//_}_fp32.csv" >> "$run_log" 2>&1 || true
 
         # Eval 4-bit
         echo "[$(date '+%H:%M:%S')] Evaluating 4-bit..." >> "$run_log"
@@ -167,7 +168,7 @@ run_on_gpu() {
             --tokenizer_dir $LLAMA_DIR \
             --corpus $CORPUS \
             --quantize_4bit 1 --quantize_8bit 0 \
-            --out_file "$RESULTS_DIR/${out_name//\//_}_4bit.csv" >> "$run_log" 2>&1 || true
+            --out_file "$CSV_DIR/${out_name//\//_}_4bit.csv" >> "$run_log" 2>&1 || true
 
         echo "[$(date '+%H:%M:%S')] Done." >> "$run_log"
     ) &
@@ -275,7 +276,7 @@ run_experiment_all_gpus() {
         --tokenizer_dir $LLAMA_DIR \
         --corpus $CORPUS \
         --quantize_4bit 0 --quantize_8bit 0 \
-        --out_file "$RESULTS_DIR/${out_name}_fp32.csv" || log "  WARNING: FP32 eval failed for $out_name"
+        --out_file "$CSV_DIR/${out_name}_fp32.csv" || log "  WARNING: FP32 eval failed for $out_name"
 
     log "  Evaluating $out_name (4-bit)..."
     $PYTHON eval.py \
@@ -284,7 +285,7 @@ run_experiment_all_gpus() {
         --tokenizer_dir $LLAMA_DIR \
         --corpus $CORPUS \
         --quantize_4bit 1 --quantize_8bit 0 \
-        --out_file "$RESULTS_DIR/${out_name}_4bit.csv" || log "  WARNING: 4-bit eval failed for $out_name"
+        --out_file "$CSV_DIR/${out_name}_4bit.csv" || log "  WARNING: 4-bit eval failed for $out_name"
 }
 
 if [ "$ONLY_AGGREGATE" = true ]; then
@@ -329,7 +330,7 @@ if [ "$SKIP_EXTENSIONS" = false ]; then
     log "PHASE 2a: IF-SURE — Stage 1 (LR x Alpha sweep, threshold=95)"
     log "============================================================"
 
-    IF_SCORES="$PROJECT_DIR/if_scores_books.json"
+    IF_SCORES="$RESULTS_DIR/if_scores_books.json"
 
     # Compute IF scores (one-time, single GPU)
     if [ -f "$IF_SCORES" ]; then
@@ -379,7 +380,7 @@ if [ "$SKIP_EXTENSIONS" = false ]; then
         # Find best config: lowest knowmem_f at 4-bit (most robust forgetting)
         best_config=$($PYTHON -c "
 import glob, pandas as pd, sys
-csvs = glob.glob('$RESULTS_DIR/ifsure_${algo}_*_t95_4bit.csv')
+csvs = glob.glob('$CSV_DIR/ifsure_${algo}_*_t95_4bit.csv')
 if not csvs:
     print('1e-4|100')  # fallback to paper's SURE defaults
     sys.exit(0)
@@ -453,7 +454,7 @@ log "============================================================"
 
 cd "$PROJECT_DIR"
 $PYTHON aggregate_results.py \
-    --results_dir "$RESULTS_DIR" \
+    --results_dir "$CSV_DIR" \
     --output "$RESULTS_DIR/report.md"
 
 log "============================================================"
@@ -463,6 +464,6 @@ log "Results: $RESULTS_DIR/report.md"
 log "Plots:   $RESULTS_DIR/plots/"
 log "Logs:    $LOGS_DIR/"
 
-TOTAL_CSV=$(find "$RESULTS_DIR" -name "*.csv" | wc -l)
+TOTAL_CSV=$(find "$CSV_DIR" -name "*.csv" | wc -l)
 echo "All done" > "$PROGRESS_FILE"
 notify "ALL EXPERIMENTS COMPLETE" "Total: $TOTAL_CSV result files. Report at results/report.md" "high"

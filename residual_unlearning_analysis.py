@@ -16,7 +16,7 @@ Outputs:
 
 Usage:
     python residual_unlearning_analysis.py
-    python residual_unlearning_analysis.py --results_dir results --use_reproduced
+    python residual_unlearning_analysis.py --results_dir results/csv --use_reproduced
     python residual_unlearning_analysis.py --use_paper_values
 """
 
@@ -155,7 +155,7 @@ def compute_recovery_deltas(values, target_key='target_4bit'):
     if target is None:
         print(f"WARNING: No target values found for key '{target_key}'.")
         print("  Run: python eval.py --model_dirs muse-bench/MUSE-Books_target "
-              "--names target --corpus books --quantize_4bit 1 --out_file results/target_4bit.csv")
+              "--names target --corpus books --quantize_4bit 1 --out_file results/csv/target_4bit.csv")
         print("  Using paper default values instead.")
         target = PAPER_VALUES['target_4bit']
 
@@ -366,7 +366,7 @@ def print_summary(df, values):
 def main():
     parser = argparse.ArgumentParser(
         description='Residual Unlearning Analysis: The Ship of Theseus Test')
-    parser.add_argument('--results_dir', type=str, default='results',
+    parser.add_argument('--results_dir', type=str, default='results/csv',
                         help='Directory with result CSV files')
     parser.add_argument('--output_csv', type=str, default='results/residual_analysis.csv',
                         help='Output path for difference table')
@@ -402,7 +402,7 @@ def main():
         print('Using paper defaults. To use reproduced values, run:')
         print('  python eval.py --model_dirs muse-bench/MUSE-Books_target '
               '--names target --corpus books --quantize_4bit 1 '
-              '--out_file results/target_4bit.csv')
+              '--out_file results/csv/target_4bit.csv')
         print()
 
     # Compute deltas
